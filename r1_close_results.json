@@ -1,0 +1,121 @@
+{
+  "meta": {
+    "script": "r1_close.py",
+    "certificate": "Numerical Certificate v4",
+    "section": "6 / V-01a / V-01b",
+    "N": 101,
+    "sigma": 0.05,
+    "note": "c depends on Sigma t of the sampling window; it is a design quantity, not a geometric constant."
+  },
+  "V_01a": {
+    "window": "t in [-1,1] (centred)",
+    "c": 13735.999999999996,
+    "sum_t": 1.7763568394002505e-15,
+    "sum_t2": 34.34,
+    "G": [
+      [
+        34.339999999999996,
+        -6.238932981350587e-15
+      ],
+      [
+        -6.238932981350587e-15,
+        101.0
+      ]
+    ],
+    "d": 2
+  },
+  "V_01b": {
+    "window": "t in [0,2] (arc start)",
+    "c": 6288.377942201565,
+    "sum_t": 100.99999999999999,
+    "sum_t2": 135.34,
+    "G": [
+      [
+        135.34,
+        101.0
+      ],
+      [
+        101.0,
+        101.0
+      ]
+    ],
+    "d": 2
+  },
+  "ratio_V01a_over_V01b": 2.1843470806385747,
+  "inverse_sqrt_V01b": 0.012610452835726644,
+  "closed_form_checks": {
+    "centred": 13735.999999999998,
+    "arc_start": 6288.3779422015705
+  },
+  "origin_translation": [
+    {
+      "t0": -1.0,
+      "c": 13735.999999999996
+    },
+    {
+      "t0": -0.5,
+      "c": 10286.10764042658
+    },
+    {
+      "t0": 0.0,
+      "c": 6288.377942201565
+    },
+    {
+      "t0": 0.5,
+      "c": 3932.827229203529
+    },
+    {
+      "t0": 1.0,
+      "c": 2603.7086947334938
+    }
+  ],
+  "parameter_set_sensitivity": [
+    {
+      "param_set": 1,
+      "rho": 0.4,
+      "c": 13735.999999999996
+    },
+    {
+      "param_set": 1,
+      "rho": 0.8,
+      "c": 13735.999999999996
+    },
+    {
+      "param_set": 1,
+      "rho": 1.0,
+      "c": 13735.999999999993
+    },
+    {
+      "param_set": 2,
+      "rho": 0.4,
+      "c": 13735.999999999984
+    },
+    {
+      "param_set": 2,
+      "rho": 0.8,
+      "c": 13735.999999999984
+    },
+    {
+      "param_set": 2,
+      "rho": 1.0,
+      "c": 13735.999999999996
+    },
+    {
+      "param_set": 3,
+      "rho": 0.4,
+      "c": 13735.999999999984
+    },
+    {
+      "param_set": 3,
+      "rho": 0.8,
+      "c": 13735.999999999984
+    },
+    {
+      "param_set": 3,
+      "rho": 1.0,
+      "c": 13735.999999999996
+    }
+  ],
+  "parameter_set_sensitivity_identical": true,
+  "disposition": "This paper uses V-01a (c=13736, rho_crit=0.171 m); the monograph keeps V-01b with the note 'origin at arc start'."
+}

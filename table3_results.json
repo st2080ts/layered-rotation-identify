@@ -1,0 +1,498 @@
+{
+  "meta": {
+    "script": "table3_rerun.py",
+    "seed": 20261203,
+    "sigma_default": 0.05,
+    "tau_w": 0.05,
+    "tau_p": 0.05,
+    "cond_limit": 10000000000.0,
+    "fit": "variable projection + data-driven greedy grid init (no ground truth used)",
+    "paper": "Paper1 v6 / Paper1_EN_v1",
+    "certificate": "Numerical Certificate v4",
+    "cond_gate": "1e10 format self-check; cond reported from SVD(J) squared",
+    "r1_coefficient": "V-01a (13736, centred window); V-01b reported for comparison",
+    "note": "按证书 v4 固定项执行；四组判定与表 5 一致。"
+  },
+  "cases": [
+    {
+      "id": "A_PASS",
+      "label": "通过组：两层、尺度分离良好、无混叠",
+      "expect": "报 k=2 层",
+      "inputs": {
+        "T": 2.0,
+        "N": 201,
+        "k": 2,
+        "rhos": [
+          0.8,
+          0.5
+        ],
+        "omegas": [
+          0.7,
+          2.9
+        ],
+        "phis": [
+          0.2,
+          1.1
+        ],
+        "sigma": 0.05,
+        "fs_hz": 100.0,
+        "omega_s": 628.3185307179587,
+        "anchored": 1
+      },
+      "info": {
+        "p": 4,
+        "lam_min_F": 3041.1840206562197,
+        "lam_min_Ftilde": 7.602960051640536,
+        "cond_F": 39.39713800627049,
+        "cond_Ftilde": 39.397138006270545,
+        "cond_J": 6.276713949692978,
+        "cond_J_squared": 39.39713800627042,
+        "cond_identity_ratio": 0.9999999999999982
+      },
+      "rules": {
+        "R1": {
+          "pass_": 1,
+          "rho_min": 0.5,
+          "rho_crit_v01a": 0.17064747028519056,
+          "rho_crit_v01b": 0.2522086143777369,
+          "lam_min_Ftilde": 7.602960051640536,
+          "c_centered": 13736.0,
+          "c_arc_start": 6288.4,
+          "rule": "rho_min <= 1/(sqrt(c)*tau_w) 触发；c 取 V-01a，V-01b 仅作对照"
+        },
+        "R2": {
+          "pass_": 1,
+          "delta_omega": 2.2,
+          "T": 2.0,
+          "snr_min": 10.0,
+          "sep_product": 44.0,
+          "lam_min_Ftilde": 7.602960051640536,
+          "F_stat": 2721.779124337355,
+          "p_value": 7.794454355294405e-264,
+          "stat_pass": 1,
+          "est_pass": 1,
+          "rule": "delta_w*T*SNR <= 1 或 lambda_min(F~) <= 1 或 p>0.05 触发；层数降一"
+        },
+        "R3": {
+          "pass_": 1,
+          "cond_J": 6.276713949692978,
+          "cond_J_squared": 39.39713800627042,
+          "cond_F": 39.39713800627049,
+          "cond_Ftilde": 39.397138006270545,
+          "identity_ratio": 0.9999999999999982,
+          "limit": 10000000000.0,
+          "rule": "cond>1e10 触发（格式自检）；删共线层或改参数化"
+        },
+        "R4": {
+          "pass_": 1,
+          "fs_hz": 100.0,
+          "omega_s": 628.3185307179587,
+          "omega_max": 2.9,
+          "need_omega_s": 5.8,
+          "fitted_omega_max": 2.900509372463171,
+          "rule": "omega_s < 2*omega_max 触发；任何层数结论无效，需重采"
+        },
+        "R5": {
+          "pass_": 1,
+          "anchored": 1,
+          "max_gap_omega_t_vs_2omega_thalf": 0.0,
+          "rule": "无外部锚定时只报比值，不报绝对频率与时刻"
+        }
+      },
+      "fit": {
+        "omega_full": [
+          0.6967457419594306,
+          2.900509372463171
+        ],
+        "omega_reduced": [
+          1.000000000062146e-06
+        ],
+        "rss_full": 1.1075102272614616,
+        "rss_reduced": 23.94386035264302
+      },
+      "triggered": [],
+      "decision": "报 k=2 层，附诊断量",
+      "negative_domain": "通过组的否定域：仅当五元组落在本次登记范围内才成立；换噪声模型或外推即不适用"
+    },
+    {
+      "id": "B_FAIL_R1",
+      "label": "故意失败组①：观测点落在第 1 层转轴上 (rho_1 = 0)",
+      "expect": "R1 触发，退回单层拟合",
+      "inputs": {
+        "T": 2.0,
+        "N": 201,
+        "k": 2,
+        "rhos": [
+          0.0,
+          0.5
+        ],
+        "omegas": [
+          0.7,
+          2.9
+        ],
+        "phis": [
+          0.2,
+          1.1
+        ],
+        "sigma": 0.05,
+        "fs_hz": 100.0,
+        "omega_s": 628.3185307179587,
+        "anchored": 1
+      },
+      "info": {
+        "p": 4,
+        "lam_min_F": 0.0,
+        "lam_min_Ftilde": 0.0,
+        "cond_F": "inf",
+        "cond_Ftilde": "inf",
+        "cond_J": "inf",
+        "cond_J_squared": "inf",
+        "cond_identity_ratio": null
+      },
+      "rules": {
+        "R1": {
+          "pass_": 0,
+          "rho_min": 0.0,
+          "rho_crit_v01a": 0.17064747028519056,
+          "rho_crit_v01b": 0.2522086143777369,
+          "lam_min_Ftilde": 0.0,
+          "c_centered": 13736.0,
+          "c_arc_start": 6288.4,
+          "rule": "rho_min <= 1/(sqrt(c)*tau_w) 触发；c 取 V-01a，V-01b 仅作对照"
+        },
+        "R2": {
+          "pass_": 0,
+          "delta_omega": 2.2,
+          "T": 2.0,
+          "snr_min": 0.0,
+          "sep_product": 0.0,
+          "lam_min_Ftilde": 0.0,
+          "F_stat": 0.4662306354884955,
+          "p_value": 0.7060063935086424,
+          "stat_pass": 0,
+          "est_pass": 0,
+          "rule": "delta_w*T*SNR <= 1 或 lambda_min(F~) <= 1 或 p>0.05 触发；层数降一"
+        },
+        "R3": {
+          "pass_": 0,
+          "cond_J": "inf",
+          "cond_J_squared": "inf",
+          "cond_F": "inf",
+          "cond_Ftilde": "inf",
+          "identity_ratio": null,
+          "limit": 10000000000.0,
+          "rule": "cond>1e10 触发（格式自检）；删共线层或改参数化"
+        },
+        "R4": {
+          "pass_": 1,
+          "fs_hz": 100.0,
+          "omega_s": 628.3185307179587,
+          "omega_max": 2.9,
+          "need_omega_s": 5.8,
+          "fitted_omega_max": 2.8941810306745674,
+          "rule": "omega_s < 2*omega_max 触发；任何层数结论无效，需重采"
+        },
+        "R5": {
+          "pass_": 1,
+          "anchored": 1,
+          "max_gap_omega_t_vs_2omega_thalf": 0.0,
+          "rule": "无外部锚定时只报比值，不报绝对频率与时刻"
+        }
+      },
+      "fit": {
+        "omega_full": [
+          1.000000000011459e-06,
+          2.8941810306745674
+        ],
+        "omega_reduced": [
+          2.8932432607282195
+        ],
+        "rss_full": 1.1065968371691004,
+        "rss_reduced": 1.1105053928253346
+      },
+      "triggered": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "decision": "退回单层拟合，不报层数；层数降一，重做嵌套 F 检验；删共线层，或改参数化后重报",
+      "negative_domain": "本例：故意失败组①：观测点落在第 1 层转轴上 (rho_1 = 0)；rho_min=0 m, delta_w=2.2 rad/s, sigma=0.05 m, f_s=100 Hz；在该输入与噪声口径下不得报 k=2 层"
+    },
+    {
+      "id": "C_FAIL_R2_R3",
+      "label": "故意失败组②：层间隔过小且噪声抬高",
+      "expect": "R2 触发，层数降一",
+      "inputs": {
+        "T": 2.0,
+        "N": 201,
+        "k": 2,
+        "rhos": [
+          0.8,
+          0.8
+        ],
+        "omegas": [
+          1.0,
+          1.05
+        ],
+        "phis": [
+          0.2,
+          1.1
+        ],
+        "sigma": 0.2,
+        "fs_hz": 100.0,
+        "omega_s": 628.3185307179587,
+        "anchored": 1
+      },
+      "info": {
+        "p": 4,
+        "lam_min_F": 200.58255060273015,
+        "lam_min_Ftilde": 0.5014563765068266,
+        "cond_F": 54.86395799529578,
+        "cond_Ftilde": 54.863957995295664,
+        "cond_J": 7.407020858300316,
+        "cond_J_squared": 54.863957995295955,
+        "cond_identity_ratio": 1.0000000000000033
+      },
+      "rules": {
+        "R1": {
+          "pass_": 1,
+          "rho_min": 0.8,
+          "rho_crit_v01a": 0.17064747028519056,
+          "rho_crit_v01b": 0.2522086143777369,
+          "lam_min_Ftilde": 0.5014563765068266,
+          "c_centered": 13736.0,
+          "c_arc_start": 6288.4,
+          "rule": "rho_min <= 1/(sqrt(c)*tau_w) 触发；c 取 V-01a，V-01b 仅作对照"
+        },
+        "R2": {
+          "pass_": 0,
+          "delta_omega": 0.050000000000000044,
+          "T": 2.0,
+          "snr_min": 4.0,
+          "sep_product": 0.40000000000000036,
+          "lam_min_Ftilde": 0.5014563765068266,
+          "F_stat": 5.38538910002073,
+          "p_value": 0.0012141898361564996,
+          "stat_pass": 1,
+          "est_pass": 0,
+          "rule": "delta_w*T*SNR <= 1 或 lambda_min(F~) <= 1 或 p>0.05 触发；层数降一"
+        },
+        "R3": {
+          "pass_": 1,
+          "cond_J": 7.407020858300316,
+          "cond_J_squared": 54.863957995295955,
+          "cond_F": 54.86395799529578,
+          "cond_Ftilde": 54.863957995295664,
+          "identity_ratio": 1.0000000000000033,
+          "limit": 10000000000.0,
+          "rule": "cond>1e10 触发（格式自检）；删共线层或改参数化"
+        },
+        "R4": {
+          "pass_": 1,
+          "fs_hz": 100.0,
+          "omega_s": 628.3185307179587,
+          "omega_max": 1.05,
+          "need_omega_s": 2.1,
+          "fitted_omega_max": 72.57552251286674,
+          "rule": "omega_s < 2*omega_max 触发；任何层数结论无效，需重采"
+        },
+        "R5": {
+          "pass_": 1,
+          "anchored": 1,
+          "max_gap_omega_t_vs_2omega_thalf": 0.0,
+          "rule": "无外部锚定时只报比值，不报绝对频率与时刻"
+        }
+      },
+      "fit": {
+        "omega_full": [
+          1.0428697308397885,
+          72.57552251286674
+        ],
+        "omega_reduced": [
+          1.0426724317551774
+        ],
+        "rss_full": 17.100887622290262,
+        "rss_reduced": 17.79857651472785
+      },
+      "triggered": [
+        "R2"
+      ],
+      "decision": "层数降一，重做嵌套 F 检验",
+      "negative_domain": "本例：故意失败组②：层间隔过小且噪声抬高；rho_min=0.8 m, delta_w=0.05 rad/s, sigma=0.2 m, f_s=100 Hz；在该输入与噪声口径下不得报 k=2 层"
+    },
+    {
+      "id": "D_FAIL_R4",
+      "label": "故意失败组③：采样率低于 Nyquist",
+      "expect": "R4 触发，需重采",
+      "inputs": {
+        "T": 2.0,
+        "N": 41,
+        "k": 2,
+        "rhos": [
+          0.8,
+          0.5
+        ],
+        "omegas": [
+          0.7,
+          120.0
+        ],
+        "phis": [
+          0.2,
+          1.1
+        ],
+        "sigma": 0.05,
+        "fs_hz": 20.0,
+        "omega_s": 125.66370614359172,
+        "anchored": 1
+      },
+      "info": {
+        "p": 4,
+        "lam_min_F": 580.0386273891893,
+        "lam_min_Ftilde": 1.450096568472974,
+        "cond_F": 39.76346334144589,
+        "cond_Ftilde": 39.76346334144588,
+        "cond_J": 6.305827728494168,
+        "cond_J_squared": 39.76346334144592,
+        "cond_identity_ratio": 1.0000000000000007
+      },
+      "rules": {
+        "R1": {
+          "pass_": 1,
+          "rho_min": 0.5,
+          "rho_crit_v01a": 0.17064747028519056,
+          "rho_crit_v01b": 0.2522086143777369,
+          "lam_min_Ftilde": 1.450096568472974,
+          "c_centered": 13736.0,
+          "c_arc_start": 6288.4,
+          "rule": "rho_min <= 1/(sqrt(c)*tau_w) 触发；c 取 V-01a，V-01b 仅作对照"
+        },
+        "R2": {
+          "pass_": 0,
+          "delta_omega": 119.3,
+          "T": 2.0,
+          "snr_min": 10.0,
+          "sep_product": 2386.0,
+          "lam_min_Ftilde": 1.450096568472974,
+          "F_stat": 1.8047562265615316,
+          "p_value": 0.15344683446192822,
+          "stat_pass": 0,
+          "est_pass": 1,
+          "rule": "delta_w*T*SNR <= 1 或 lambda_min(F~) <= 1 或 p>0.05 触发；层数降一"
+        },
+        "R3": {
+          "pass_": 1,
+          "cond_J": 6.305827728494168,
+          "cond_J_squared": 39.76346334144592,
+          "cond_F": 39.76346334144589,
+          "cond_Ftilde": 39.76346334144588,
+          "identity_ratio": 1.0000000000000007,
+          "limit": 10000000000.0,
+          "rule": "cond>1e10 触发（格式自检）；删共线层或改参数化"
+        },
+        "R4": {
+          "pass_": 0,
+          "fs_hz": 20.0,
+          "omega_s": 125.66370614359172,
+          "omega_max": 120.0,
+          "need_omega_s": 240.0,
+          "fitted_omega_max": 0.17130844725179004,
+          "rule": "omega_s < 2*omega_max 触发；任何层数结论无效，需重采"
+        },
+        "R5": {
+          "pass_": 1,
+          "anchored": 1,
+          "max_gap_omega_t_vs_2omega_thalf": 0.0,
+          "rule": "无外部锚定时只报比值，不报绝对频率与时刻"
+        }
+      },
+      "fit": {
+        "omega_full": [
+          0.17124527909284018,
+          0.17130844725179004
+        ],
+        "omega_reduced": [
+          0.8750791811583756
+        ],
+        "rss_full": 9.356478580866797,
+        "rss_reduced": 10.023037645768467
+      },
+      "triggered": [
+        "R2",
+        "R4"
+      ],
+      "decision": "层数降一，重做嵌套 F 检验；任何层数结论无效，需重采",
+      "negative_domain": "本例：故意失败组③：采样率低于 Nyquist；rho_min=0.5 m, delta_w=119 rad/s, sigma=0.05 m, f_s=20 Hz；在该输入与噪声口径下不得报 k=2 层"
+    }
+  ],
+  "R6": {
+    "rows": [
+      {
+        "k": 1,
+        "rms_in": 0.24329101950526313,
+        "rms_out": 0.8349340345445676,
+        "ratio": 3.431832528148477,
+        "fitted_omegas": [
+          1.0000001760059398e-06
+        ]
+      },
+      {
+        "k": 2,
+        "rms_in": 0.05251283929194688,
+        "rms_out": 0.015375369176908054,
+        "ratio": 0.29279257004992965,
+        "fitted_omegas": [
+          0.70589294841815,
+          2.8986582561659557
+        ]
+      },
+      {
+        "k": 3,
+        "rms_in": 0.05243884983714736,
+        "rms_out": 0.25708118684130515,
+        "ratio": 4.902494765611553,
+        "fitted_omegas": [
+          0.6392225250804692,
+          3.468042100453,
+          3.4696894035729446
+        ]
+      }
+    ],
+    "out_monotone_decreasing": 0,
+    "conclusion": "弧外残差不随层数单调下降：加层不能替代外推",
+    "rule": "R6：不得以层数替代外推；退回经典摄动或数值积分"
+  },
+  "R1_scan": {
+    "t_window": "[-1, 1] s 居中",
+    "N": 101,
+    "sigma": 0.05,
+    "param_set": "单层两参数 (omega, phi)，rho 固定由外部给定",
+    "rhos": [
+      0.0,
+      0.05,
+      0.1,
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1.0
+    ],
+    "lambda_min_F": [
+      0.0,
+      34.33999999999997,
+      137.35999999999987,
+      549.4399999999995,
+      2197.759999999998,
+      4944.96,
+      8791.039999999992,
+      13735.999999999996
+    ],
+    "c_recomputed": 13735.999999999998,
+    "c_least_squares": 13735.999999999995,
+    "c_centered_v01a": 13736.0,
+    "c_arc_start_v01b": 6288.4,
+    "ratio_v01a_over_v01b": 2.1843394186120477,
+    "rho_crit_v01a": 0.1706474702851906,
+    "rho_crit_v01b": 0.2522086143777369,
+    "note": "结构结论复现；13736 与 6288.4 是同一闭式在两个时间原点下的取值，引用任一系数须附窗口口径（证书 v4 第六节）。"
+  }
+}
